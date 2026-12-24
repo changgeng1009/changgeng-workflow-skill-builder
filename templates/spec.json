@@ -1,0 +1,25 @@
+{
+  "name": "new-workflow",
+  "title": "待替换技能标题",
+  "goal": "改写为本工作流的任务边界。",
+  "trigger": {
+    "op": "eq",
+    "args": [
+      {
+        "get": "kind"
+      },
+      {
+        "value": "order"
+      }
+    ]
+  },
+  "handoff": {
+    "title": "订单复核回执",
+    "fields": [
+      {
+        "label": "申报与复核金额差",
+        "rule": "amount-difference"
+      }
+    ]
+  }
+}

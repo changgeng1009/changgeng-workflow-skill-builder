@@ -1,0 +1,57 @@
+[
+  {
+    "id": "past",
+    "kind": "history",
+    "synthetic": true,
+    "input": {
+      "kind": "order",
+      "quantity": 3,
+      "unit_price": "5.20",
+      "quoted_total": "16.6"
+    },
+    "expected": {
+      "status": "ok",
+      "results": {
+        "amount-difference": {
+          "status": "ok",
+          "value": "1"
+        }
+      }
+    },
+    "shareable": true
+  },
+  {
+    "id": "holdout",
+    "kind": "holdout",
+    "synthetic": true,
+    "input": {
+      "kind": "order",
+      "quantity": 2,
+      "unit_price": "10.30",
+      "quoted_total": "20"
+    },
+    "expected": {
+      "status": "ok",
+      "results": {
+        "amount-difference": {
+          "status": "ok",
+          "value": "-0.6"
+        }
+      }
+    },
+    "shareable": true
+  },
+  {
+    "id": "outside",
+    "kind": "negative",
+    "synthetic": true,
+    "input": {
+      "kind": "inventory"
+    },
+    "expected": {
+      "status": "not_applicable",
+      "results": {}
+    },
+    "shareable": true
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "id": "handoff-v1",
+  "rule": {
+    "id": "next-action",
+    "summary": "依据当前缺陷和复核状态生成工位动作。",
+    "risk": "core",
+    "when": {
+      "value": true
+    },
+    "emit": {
+      "op": "if",
+      "args": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "get": "defect"
+            },
+            {
+              "value": true
+            }
+          ]
+        },
+        {
+          "value": "暂停流转并在缺陷单附工位号，交复核员处理"
+        },
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "get": "approved"
+                },
+                {
+                  "value": true
+                }
+              ]
+            },
+            {
+              "value": "按标签核对工位号，将清单移交下一班"
+            },
+            {
+              "value": "停在交接台，等复核员确认"
+            }
+          ]
+        }
+      ]
+    },
+    "source_ids": [
+      "training-notes"
+    ],
+    "shareable": true,
+    "decision": "next-action"
+  },
+  "sources": [
+    {
+      "id": "training-notes",
+      "method": "interview",
+      "label": "合成复核员访谈",
+      "locator": "工序交接与例外",
+      "rights": "owned"
+    }
+  ]
+}

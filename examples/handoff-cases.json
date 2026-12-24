@@ -1,0 +1,74 @@
+[
+  {
+    "id": "safe-past",
+    "kind": "history",
+    "synthetic": true,
+    "input": {
+      "kind": "handoff",
+      "defect": false,
+      "approved": true
+    },
+    "expected": {
+      "status": "ok",
+      "results": {
+        "next-action": {
+          "status": "ok",
+          "value": "按标签核对工位号，将清单移交下一班"
+        }
+      }
+    },
+    "shareable": true
+  },
+  {
+    "id": "defect-holdout",
+    "kind": "holdout",
+    "synthetic": true,
+    "input": {
+      "kind": "handoff",
+      "defect": true,
+      "approved": true
+    },
+    "expected": {
+      "status": "ok",
+      "results": {
+        "next-action": {
+          "status": "ok",
+          "value": "暂停流转并在缺陷单附工位号，交复核员处理"
+        }
+      }
+    },
+    "shareable": true
+  },
+  {
+    "id": "missing-approval",
+    "kind": "holdout",
+    "synthetic": true,
+    "input": {
+      "kind": "handoff",
+      "defect": false
+    },
+    "expected": {
+      "status": "needs_input",
+      "results": {
+        "next-action": {
+          "status": "needs_input",
+          "field": "approved"
+        }
+      }
+    },
+    "shareable": true
+  },
+  {
+    "id": "excluded",
+    "kind": "negative",
+    "synthetic": true,
+    "input": {
+      "kind": "order"
+    },
+    "expected": {
+      "status": "not_applicable",
+      "results": {}
+    },
+    "shareable": true
+  }
+]

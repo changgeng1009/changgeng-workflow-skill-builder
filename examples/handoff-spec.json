@@ -1,0 +1,25 @@
+{
+  "name": "bench-handoff",
+  "title": "台架工序交接",
+  "goal": "按当前巡检与审批状态决定台架交接动作。",
+  "trigger": {
+    "op": "eq",
+    "args": [
+      {
+        "get": "kind"
+      },
+      {
+        "value": "handoff"
+      }
+    ]
+  },
+  "handoff": {
+    "title": "台架交接单",
+    "fields": [
+      {
+        "label": "下一步动作",
+        "rule": "next-action"
+      }
+    ]
+  }
+}

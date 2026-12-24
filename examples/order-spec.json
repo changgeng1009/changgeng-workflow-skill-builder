@@ -1,0 +1,25 @@
+{
+  "name": "order-check",
+  "title": "订单金额核对",
+  "goal": "在用户授权的订单中核对当前数量、单价和金额。",
+  "trigger": {
+    "op": "eq",
+    "args": [
+      {
+        "get": "kind"
+      },
+      {
+        "value": "order"
+      }
+    ]
+  },
+  "handoff": {
+    "title": "订单复核回执",
+    "fields": [
+      {
+        "label": "申报与复核金额差",
+        "rule": "amount-difference"
+      }
+    ]
+  }
+}

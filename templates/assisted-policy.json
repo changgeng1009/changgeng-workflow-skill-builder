@@ -1,0 +1,14 @@
+{
+  "decision": "packaging-weight",
+  "rule_id": "packaging-weight",
+  "when": {
+    "op": "eq",
+    "args": [
+      {"get": "item.kind"},
+      {"value": "包装"}
+    ]
+  },
+  "emit": {
+    "get": "item.packaging_weight"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "order-v1",
+  "rule": {
+    "id": "amount-difference",
+    "summary": "以本次订单的数量乘单价，申报金额减去正确金额得到差额。",
+    "risk": "core",
+    "when": {
+      "value": true
+    },
+    "emit": {
+      "op": "sub",
+      "args": [
+        {
+          "get": "quoted_total"
+        },
+        {
+          "op": "mul",
+          "args": [
+            {
+              "get": "quantity"
+            },
+            {
+              "get": "unit_price"
+            }
+          ]
+        }
+      ]
+    },
+    "source_ids": [
+      "order-manual"
+    ],
+    "shareable": true,
+    "decision": "amount-difference"
+  },
+  "sources": [
+    {
+      "id": "order-manual",
+      "method": "reference",
+      "label": "合成订单核对规程",
+      "locator": "金额计算第 2 段",
+      "rights": "owned"
+    }
+  ]
+}
